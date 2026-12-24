@@ -102,8 +102,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() { sound.release(); super.onDestroy() }
 }
 
-private val WORDS = listOf("떠나보내니 물이 다시 고요해요.", "부딪혀도 괜찮아요, 돌아오면 되니까요.", "앞이 트인 배부터 하나씩이에요.", "물살도 연잎도 길이 돼요.", "오늘도 한 연못, 잔잔해졌어요.")
-
 private class Fly(var at: Offset, val speed: Offset, var life: Float, val size: Float, val beat: Float)
 /** A boat under way along [points]: one that leaves sails off the screen, one that is stopped goes as far as it can and comes back. */
 private class Sail(val cell: Int, val kind: Int, val points: List<Offset>, val leaves: Boolean, val stopper: Int, val takes: Float, var done: Float = 0f) {
@@ -241,7 +239,7 @@ private fun Play(sailing: Sailing, sound: Sound, soundOn: Boolean, setSound: () 
         AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).fillMaxWidth(if (wide) .42f else 1f), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp)) {
                 Text("종이배 ${pond.count}척이\n모두 떠났어요", color = water.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-                Text(if (sailing.bumps == 0) "한 번도 부딪히지 않았어요." else WORDS[pond.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = water.ink, fontSize = 16.sp)
+                Text(if (sailing.bumps == 0) "한 번도 부딪히지 않았어요." else "${sailing.bumps}번 부딪혔어요.", Modifier.padding(top = 8.dp, bottom = 20.dp), color = water.ink, fontSize = 16.sp)
                 Button(next, Modifier.widthIn(max = 360.dp).fillMaxWidth().height(56.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(water.ink, water.ground)) { Text("다음 연못으로", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
             }
         }
