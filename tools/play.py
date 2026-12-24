@@ -99,12 +99,12 @@ check(lambda: free[0] not in pond()[0], "and the pond no longer tells of it")
 tap(again); check(lambda: sent() == ([], 1), "the button brought it back")
 tap(bulb); check(lambda: len(sent()[0]) == 1, "help sent one boat off"); helped = sent()[0]
 start(); check(sent() == (helped, 1), "the pond is as it was after a restart")
-for round in range(14):
+for turn in range(14):
     free, shut, where, _, index = sort(1)
     if not free: break
     before = len(sent()[0])
-    if round == 1: sh(f"input tap {int(where[free[0]][0])} {int(where[free[0]][1])}"); shot("2-sailing"); time.sleep(.5)
-    for c in free[round == 1:]: tap(where[c])   # all that can leave may leave in any order: a boat that goes is in nobody's way
+    if turn == 1: sh(f"input tap {int(where[free[0]][0])} {int(where[free[0]][1])}"); shot("2-sailing"); time.sleep(.5)
+    for c in free[turn == 1:]: tap(where[c])   # all that can leave may leave in any order: a boat that goes is in nobody's way
     check(lambda: len(sent()[0]) == before + len(free), f"{len(free)} boats were sent off by touch")
 check(lambda: len(sent()[0]) == 13 and sent()[1] == 1 and "다음 연못으로" in screen(), "the first pond was cleared by touch")
 time.sleep(3); shot("3-done")
