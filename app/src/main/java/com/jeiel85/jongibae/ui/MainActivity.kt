@@ -136,7 +136,7 @@ private fun Play(sailing: Sailing, sound: Sound, soundOn: Boolean, setSound: () 
         val px = LocalDensity.current.density
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         val wide = w > h; val bar = 60 * px
-        val area = if (wide) Rect(0f, bar, w * .58f, h - bar) else Rect(0f, bar, w, h - 210 * px)
+        val area = if (wide) Rect(0f, bar, w * .58f, h - bar) else Rect(0f, bar, w, h - minOf(210 * px, h * .3f))
         val reach = remember(w, h) { Reach(pond, area, 88 * px) }
 
         /** Sends the boat of [cell] on its way: off the pond when nothing stops it, else up to what stops it and back. */
@@ -170,7 +170,8 @@ private fun Play(sailing: Sailing, sound: Sound, soundOn: Boolean, setSound: () 
                 val down = awaitFirstDown(); down.consume(); var far = false
                 while (true) {
                     val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                    if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) far = true
+                    // A touch that the system takes away comes as a lift already used up: that is no tap.
+                    if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop || !change.pressed && change.isConsumed) far = true
                     change.consume()
                     if (!change.pressed) break
                 }
@@ -218,7 +219,7 @@ private fun Play(sailing: Sailing, sound: Sound, soundOn: Boolean, setSound: () 
                 else -> continue
             }
             val at = reach.at(cell) - Offset(reach.cell / 2, reach.cell / 2)
-            Box(Modifier.offset { IntOffset(at.x.roundToInt(), at.y.roundToInt()) }.size((reach.cell / px).dp).semantics {
+            Box(Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).absoluteOffset { IntOffset(at.x.roundToInt(), at.y.roundToInt()) }.size((reach.cell / px).dp).semantics {
                 contentDescription = "${cell / pond.wide + 1}행 ${cell % pond.wide + 1}열, $what"
                 if (sailing.there(cell)) onClick("띄워 보내기") { send(cell); true }
             })

@@ -31,7 +31,13 @@ def screen(tries=3):
     return screen(tries - 1)
 def drag(a, b, ms=260): sh(f"input swipe {int(a[0])} {int(a[1])} {int(b[0])} {int(b[1])} {ms}"); time.sleep(.5)
 def tap(p): sh(f"input tap {int(p[0])} {int(p[1])}"); time.sleep(.7)
-def check(ok, what):
+def check(ok, what, seconds=6):
+    """ok may be a function: it is then asked again for a few seconds. The game writes its save a moment after the screen shows the change,
+    and on a slow emulator that moment can outlast the pause after a tap."""
+    if callable(ok):
+        end = time.time() + seconds; good = ok()
+        while not good and time.time() < end: time.sleep(.5); good = ok()
+        ok = good
     print("ok" if ok else "FAILED", what, flush=True)
     if not ok: shot("failed"); raise SystemExit(what)
 BULB = "한 척 띄워 주기"; W = 1080; bar, gap = 60 * D, 20 * D; top, low = 128, 63
@@ -87,11 +93,11 @@ shot("1-start")
 free, shut, where, (boats, pads, flows), index = sort(1)
 check(len(boats) == 13 and not pads and not flows, f"the first pond tells of its {len(boats)} boats")
 check(free and shut, f"{len(free)} of them have open water ahead and {len(shut)} have not")
-tap(where[shut[0]]); check(sent() == ([], 1), "a boat with another in its way came back, and the bump was counted")
-tap(where[free[0]]); check(sent() == ([index(free[0])], 1), "a boat with open water ahead sailed off")
-time.sleep(1); check(free[0] not in pond()[0], "and the pond no longer tells of it")
-tap(again); check(sent() == ([], 1), "the button brought it back")
-tap(bulb); helped = sent()[0]; check(len(helped) == 1, "help sent one boat off")
+tap(where[shut[0]]); check(lambda: sent() == ([], 1), "a boat with another in its way came back, and the bump was counted")
+tap(where[free[0]]); check(lambda: sent() == ([index(free[0])], 1), "a boat with open water ahead sailed off")
+check(lambda: free[0] not in pond()[0], "and the pond no longer tells of it")
+tap(again); check(lambda: sent() == ([], 1), "the button brought it back")
+tap(bulb); check(lambda: len(sent()[0]) == 1, "help sent one boat off"); helped = sent()[0]
 start(); check(sent() == (helped, 1), "the pond is as it was after a restart")
 for round in range(14):
     free, shut, where, _, index = sort(1)
@@ -99,10 +105,10 @@ for round in range(14):
     before = len(sent()[0])
     if round == 1: sh(f"input tap {int(where[free[0]][0])} {int(where[free[0]][1])}"); shot("2-sailing"); time.sleep(.5)
     for c in free[round == 1:]: tap(where[c])   # all that can leave may leave in any order: a boat that goes is in nobody's way
-    check(len(sent()[0]) == before + len(free), f"{len(free)} boats were sent off by touch")
-check(len(sent()[0]) == 13 and sent()[1] == 1 and "다음 연못으로" in screen(), "the first pond was cleared by touch")
+    check(lambda: len(sent()[0]) == before + len(free), f"{len(free)} boats were sent off by touch")
+check(lambda: len(sent()[0]) == 13 and sent()[1] == 1 and "다음 연못으로" in screen(), "the first pond was cleared by touch")
 time.sleep(3); shot("3-done")
-tap((540, 2400 - low - 24 * D - 28 * D)); time.sleep(1.5); check(number() == 2, "the next pond came")
+tap((540, 2400 - low - 24 * D - 28 * D)); time.sleep(1.5); check(lambda: number() == 2, "the next pond came")
 
 for n in (2, 7, 12, 16, 22, 26):
     start(n)
@@ -111,9 +117,9 @@ for n in (2, 7, 12, 16, 22, 26):
         free, shut, where, (boats, pads, flows), index = sort(n)
         check(bool(pads) and bool(flows) == (n >= 10), f"pond {n} tells of {len(boats)} boats, {len(pads)} lily pads and {len(flows)} currents")
         for c in shut[:8]: tap(where[c])
-        check(sent() == ([], len(shut[:8])), f"none of {len(shut[:8])} boats without a way out left")
+        check(lambda: sent() == ([], len(shut[:8])), f"none of {len(shut[:8])} boats without a way out left")
         for c in free: tap(where[c])
-        check(sorted(sent()[0]) == sorted(index(c) for c in free), f"all {len(free)} boats with a way out left")
+        check(lambda: sorted(sent()[0]) == sorted(index(c) for c in free), f"all {len(free)} boats with a way out left")
     else:
         for _ in range(5): tap(bulb)
     shot(f"pond-{n:02d}")
