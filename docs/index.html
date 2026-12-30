@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종이배 · 배 떠나보내기 퍼즐</title>
+<meta name="description" content="연못의 종이배를 뱃머리가 트인 순서대로 눌러 모두 떠나보내는 퍼즐">
+<link rel="canonical" href="https://jeiel85.github.io/jongibae/">
+<link rel="icon" href="icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="종이배 · 배 떠나보내기 퍼즐">
+<meta property="og:description" content="연못의 종이배를 뱃머리가 트인 순서대로 눌러 모두 떠나보내는 퍼즐">
+<meta property="og:url" content="https://jeiel85.github.io/jongibae/">
+<meta property="og:image" content="https://jeiel85.github.io/jongibae/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c7e4e4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--key:#c7e4e4;--on:#1b1f1f;--bg:#f7fbfb;--ink:#242628;--soft:#5f6263;--card:#e3f1f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2{font-family:"Song Myung","Pretendard Variable","Malgun Gothic",sans-serif;font-weight:400;line-height:1.1;margin:0}
+header,section,footer{padding:clamp(36px,6vw,80px) max(6vw,20px)}
+header>div,section>div,footer>div{max-width:1120px;margin:auto}
+header{background:var(--key);color:var(--on)}
+header>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(44px,8vw,92px)}
+.en{margin:10px 0 24px;font-size:18px;opacity:.85}
+.lead{font-size:clamp(17px,1.7vw,20px);max-width:34em;margin:0 0 28px}
+.art{display:block;width:min(100%,440px);height:auto;margin:auto;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+nav a{display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border:2px solid var(--on);border-radius:999px;color:var(--on);text-decoration:none;font-weight:700}
+nav .go{background:var(--on);color:var(--key)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.note{font-size:15px;margin:10px 0 0}.note a{color:inherit}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+.shots{padding-block:clamp(28px,4vw,56px) 0}
+.shots>div{overflow-x:auto;display:flex;gap:20px;align-items:flex-start}
+.shots img{flex:1 0 auto;width:100%;min-width:860px;height:auto;border-radius:18px;display:block}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+li{background:var(--card);border-radius:18px;padding:22px 24px}
+li:last-child:nth-child(odd){grid-column:1/-1}li p{margin:0}h3{margin:0 0 6px;font-size:19px}
+footer{background:var(--key);color:var(--on)}footer a{color:inherit}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 32px}dt{font-size:14px;opacity:.85}dd{margin:2px 0 0;font-weight:700}
+footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:760px){header>div{grid-template-columns:minmax(0,1fr)}.art{width:min(72%,300px);order:-1}ul{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div>
+<div><h1>종이배</h1><p class="en">Jongibae</p><p class="lead">연못에 떠 있는 종이배를 하나씩 눌러 뱃머리 쪽으로 떠나보내는 퍼즐입니다. 앞에 다른 배나 연잎이 있으면 부딪히고 제자리로 돌아옵니다. 시간 제한·점수·광고·실패가 없고, 어떤 순서로 보내도 막다른 판이 되지 않습니다.</p><nav><a class="go" href="https://github.com/jeiel85/jongibae">GitHub에서 소스 보기</a></nav></div>
+<img class="art" src="icon.webp" width="512" height="512" alt="종이배 아이콘">
+</div></header>
+<main>
+<section class="shots"><div><img src="screens.jpg" width="2220" height="1200" alt="종이배 화면" loading="lazy"></div></section>
+<section><div><h2>이렇게 놉니다</h2><ul>
+<li><p>배를 누르면 뱃머리가 가리키는 쪽으로 곧장 나아가 연못 밖으로 떠납니다. 돛 색도 방향마다 다릅니다.</p></li>
+<li><p>가는 길에 다른 배나 <b>연잎</b>(4번째 연못부터)이 있으면 거기까지 갔다가 돌아옵니다. 부딪힌 횟수만 조용히 셉니다.</p></li>
+<li><p><b>물살</b>(10번째 연못부터)을 만나면 물살이 흐르는 쪽으로 방향이 바뀝니다.</p></li>
+<li><p>연못은 번호로 정해져 누구에게나 같습니다. 세 연못마다 커지고(4×5 → 8×10), 11번째부터는 빈 물이 없습니다.</p></li>
+<li><p>아래 두 단추: 한 척 되돌리기, 한 척 띄워 주기(전구).</p></li>
+<li><p>다 보내면 연잎에 연꽃이 피고, 한 번도 부딪히지 않았으면 그렇게 알려 줍니다. 보낸 연못은 모음(오른쪽 위)에 남습니다.</p></li>
+</ul></div></section>
+</main>
+<footer><div>
+<dl><div><dt>종류</dt><dd>배 떠나보내기 퍼즐</dd></div><div><dt>기기</dt><dd>Android 8.0 이상</dd></div><div><dt>상태</dt><dd>소스 공개. 스토어에는 아직 없습니다</dd></div><div><dt>만든 방법</dt><dd>Kotlin, Jetpack Compose</dd></div></dl>
+<p><a href="https://github.com/jeiel85/jongibae">소스 저장소</a><a href="https://jeiel85.github.io/ko/">EL Studio의 다른 앱</a></p>
+</div></footer>
+</body>
+</html>
